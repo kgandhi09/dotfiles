@@ -37,6 +37,7 @@ call plug#begin()
     Plug 'nvim-lualine/lualine.nvim'
     Plug 'folke/snacks.nvim'
     Plug 'lewis6991/gitsigns.nvim'
+    Plug 'DaanHessen/nvim-docx'
 call plug#end()
 
 " transparent bg
@@ -90,6 +91,34 @@ require('lualine').setup {
     lualine_x = {'location'},
   },
 }
+EOF
+
+lua << EOF
+require("nvim-docx").setup({
+  -- Base directory for per-document workspaces (extracted images)
+  temp_dir = vim.fn.stdpath("cache") .. "/nvim-docx",
+
+  -- Markdown dialect ("markdown" or "gfm"; gfm drops image size attributes)
+  markdown_format = "markdown",
+
+  -- Delete a document's workspace when its buffer is closed
+  auto_cleanup = true,
+
+  -- Keep the original styles, headers, footers, themes and page setup on save
+  preserve_styles = true,
+
+  -- Line wrapping of paragraphs in the Markdown view ("none" or "auto")
+  wrap = "none",
+
+  -- Tracked changes: "accept" (default), "reject" or "all"
+  track_changes = nil,
+
+  -- Show document properties (title, author, ...) as YAML front matter
+  frontmatter = false,
+
+  -- Verbose notifications
+  debug = false,
+})
 EOF
 
 syntax on

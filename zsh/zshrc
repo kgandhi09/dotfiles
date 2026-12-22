@@ -103,7 +103,7 @@ alias cn="cmake -G Ninja .."
 alias sn="sudo ninja"
 alias sni="sudo ninja install"
 
-alias idf="source ~/esp/esp-idf/export.sh"
+alias idf="source ~/esp-idf/export.sh"
 alias pb="python3 ~/esp/esp-idf/tools/idf.py build"
 alias pf="python3 ~/esp/esp-idf/tools/idf.py flash"
 alias pu="python3 ~/esp/esp-idf/tools/idf.py monitor"
